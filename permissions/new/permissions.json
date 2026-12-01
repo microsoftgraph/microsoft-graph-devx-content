@@ -12839,18 +12839,19 @@
           ],
           "paths": {
             "/devicemanagement/virtualendpoint/provisioningpolicies/retrievebyuserids": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcConfigurationMonitoringReports": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcLicenseUtilizationReports": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcTabularReports": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcTenantMonitoringReports": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcUserDeviceReports": "least=DelegatedWork,Application",
+            "/devicemanagement/virtualendpoint/report/retrievedailyaggregatedremoteconnectionreports": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/getdailyaggregatedremoteconnectionreports": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/getremoteconnectionhistoricalreports": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/getshareduselicenseusagereport": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/gettotalaggregatedremoteconnectionreports": "least=DelegatedWork,Application",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcConfigurationMonitoringReports": "least=DelegatedWork,Application",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcLicenseUtilizationReports": "least=DelegatedWork,Application",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcPerformanceMetricsReport": "least=DelegatedWork,Application",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcSettingStatusReport": "least=DelegatedWork,Application",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTabularReports": "least=DelegatedWork,Application",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTenantMonitoringReports": "least=DelegatedWork,Application",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTroubleshootReports": "least=DelegatedWork,Application",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcUserDeviceReports": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/retrievenotificationdeliveryhistoryreports": "least=DelegatedWork,Application"
           }
         }
@@ -12994,21 +12995,22 @@
             "/devicemanagement/virtualendpoint/provisioningpolicies/{id}/selfprovision": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/provisioningpolicies/retrievebyuserids": "",
             "/deviceManagement/virtualEndpoint/report/retrieveCloudPcClientAppUsageReport": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcConfigurationMonitoringReports": "",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcLicenseUtilizationReports": "",
             "/deviceManagement/virtualEndpoint/report/retrieveCloudPcRecommendationReports": "least=DelegatedWork,Application",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcTabularReports": "",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcTenantMonitoringReports": "",
+            "/deviceManagement/virtualEndpoint/report/retrieveCloudPcUserDeviceReports": "",
+            "/devicemanagement/virtualendpoint/report/retrievedailyaggregatedremoteconnectionreports": "",
             "/devicemanagement/virtualendpoint/reports/exportjobs": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/reports/getdailyaggregatedremoteconnectionreports": "",
             "/devicemanagement/virtualendpoint/reports/getremoteconnectionhistoricalreports": "",
             "/devicemanagement/virtualendpoint/reports/getshareduselicenseusagereport": "",
             "/devicemanagement/virtualendpoint/reports/gettotalaggregatedremoteconnectionreports": "",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcConfigurationMonitoringReports": "",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcLicenseUtilizationReports": "",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcPerformanceMetricsReport": "",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcRecommendationReports": "least=DelegatedWork,Application",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcSettingStatusReport": "",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTabularReports": "",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTenantMonitoringReports": "",
             "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcTroubleshootReports": "",
-            "/deviceManagement/virtualEndpoint/reports/retrieveCloudPcUserDeviceReports": "",
             "/devicemanagement/virtualendpoint/reports/retrievenotificationdeliveryhistoryreports": "",
             "/devicemanagement/virtualendpoint/settingprofiles/{id}/assign": "least=DelegatedWork,Application",
             "/devicemanagement/virtualendpoint/settingprofiles/reorder": "least=DelegatedWork,Application",
@@ -25360,6 +25362,7 @@
             "/identitygovernance/entitlementmanagement/connectedorganizations/{id}": "least=DelegatedWork,Application",
             "/identitygovernance/entitlementmanagement/connectedorganizations/{id}/externalsponsors": "least=DelegatedWork,Application",
             "/identitygovernance/entitlementmanagement/connectedorganizations/{id}/internalsponsors": "least=DelegatedWork,Application",
+            "/identitygovernance/entitlementmanagement/controlconfigurations/{id}": "least=DelegatedWork,Application",
             "/identityGovernance/entitlementManagement/externalOriginResourceConnectors": "least=DelegatedWork,Application",
             "/identityGovernance/entitlementManagement/externalOriginResourceConnectors/{id}": "least=DelegatedWork,Application",
             "/identitygovernance/entitlementmanagement/settings": "least=DelegatedWork,Application",
@@ -25553,6 +25556,18 @@
             "Application"
           ],
           "methods": [
+            "PUT"
+          ],
+          "paths": {
+            "/identitygovernance/entitlementmanagement/controlconfigurations/{id}": "least=DelegatedWork,Application"
+          }
+        },
+        {
+          "schemeKeys": [
+            "DelegatedWork",
+            "Application"
+          ],
+          "methods": [
             "DELETE",
             "GET"
           ],
@@ -25630,6 +25645,7 @@
             "/identitygovernance/entitlementmanagement/assignments": "",
             "/identitygovernance/entitlementmanagement/assignments/{id}": "",
             "/identitygovernance/entitlementmanagement/availableaccesspackages/{id}/resourcerolescopes": "",
+            "/identitygovernance/entitlementmanagement/controlconfigurations/{id}": "",
             "/identityGovernance/entitlementManagement/externalOriginResourceConnectors": "",
             "/rolemanagement/entitlementmanagement/roledefinitions": "",
             "/rolemanagement/entitlementmanagement/roledefinitions/{id}": ""
