@@ -6176,15 +6176,15 @@
       "schemes": {
         "DelegatedWork": {
           "adminDisplayName": "Read and write all security playbooks",
-          "adminDescription": "Allows the app to list security playbooks and read, create, update, and delete generated playbooks on behalf of the signed-in user.",
+          "adminDescription": "Allows the app to list security playbooks, read, create, update, and delete generated playbooks, and create and read playbook executions on behalf of the signed-in user.",
           "userDisplayName": "Read and write all security playbooks",
-          "userDescription": "Allows the app to list security playbooks and read, create, update, and delete generated playbooks that you have access to.",
+          "userDescription": "Allows the app to list security playbooks, read, create, update, and delete generated playbooks, and create and read playbook executions that you have access to.",
           "requiresAdminConsent": true,
           "privilegeLevel": 3
         },
         "Application": {
           "adminDisplayName": "Read and write all security playbooks",
-          "adminDescription": "Allows the app to list security playbooks and read, create, update, and delete generated playbooks without a signed-in user.",
+          "adminDescription": "Allows the app to list security playbooks, read, create, update, and delete generated playbooks, and create and read playbook executions without a signed-in user.",
           "requiresAdminConsent": true,
           "privilegeLevel": 3
         }
@@ -6200,7 +6200,8 @@
           ],
           "paths": {
             "/security/automation/playbooks": "",
-            "/security/automation/playbooks/{id}": ""
+            "/security/automation/playbooks/{id}": "",
+            "/security/automation/playbooks/{playbookId}/executions/{id}": ""
           }
         },
         {
@@ -6213,6 +6214,18 @@
           ],
           "paths": {
             "/security/automation/playbooks": "least=DelegatedWork,Application"
+          }
+        },
+        {
+          "schemeKeys": [
+            "DelegatedWork",
+            "Application"
+          ],
+          "methods": [
+            "POST"
+          ],
+          "paths": {
+            "/security/automation/playbooks/{playbookId}/executions": ""
           }
         },
         {
@@ -35541,12 +35554,16 @@
             "/identitygovernance/lifecycleworkflows/deletedItems/lifecyclePolicies/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}": "least=DelegatedWork,Application",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/impact(startDateTime={startDateTime},endDateTime={endDateTime})": "",
-            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report": "least=DelegatedWork,Application",
-            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report/subjects": "least=DelegatedWork,Application",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report/subjects": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules/{id}": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/versions": "least=DelegatedWork,Application",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy/getActionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy/microsoft.graph.identityGovernance.getActionHistory": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations/{subjectType}": "least=DelegatedWork,Application"
           }
@@ -35588,12 +35605,16 @@
             "/identitygovernance/lifecycleworkflows/deletedItems/lifecyclePolicies/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/impact(startDateTime={startDateTime},endDateTime={endDateTime})": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report/subjects": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/versions": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy/getActionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.agentIdentityLifecyclePolicy/microsoft.graph.identityGovernance.getActionHistory": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations/{subjectType}": ""
           }
@@ -35675,11 +35696,15 @@
             "/identitygovernance/lifecycleworkflows/deletedItems/lifecyclePolicies/{id}": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/impact(startDateTime={startDateTime},endDateTime={endDateTime})": "least=DelegatedWork,Application",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report/subjects": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/versions": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.guestLifecyclePolicy/getActionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.guestLifecyclePolicy/microsoft.graph.identityGovernance.getActionHistory": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations/{subjectType}": "",
             "/users/{id}/lifecycle": "least=DelegatedWork,Application"
           }
@@ -35721,11 +35746,15 @@
             "/identitygovernance/lifecycleworkflows/deletedItems/lifecyclePolicies/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/actionHistory/{id}": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/impact(startDateTime={startDateTime},endDateTime={endDateTime})": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/report/subjects": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/rules": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicies/{id}/versions": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.guestLifecyclePolicy/getActionHistory": "",
+            "/identitygovernance/lifecycleworkflows/lifecyclePolicies/microsoft.graph.identityGovernance.guestLifecyclePolicy/microsoft.graph.identityGovernance.getActionHistory": "",
             "/identitygovernance/lifecycleworkflows/lifecyclePolicyPriorityConfigurations/{subjectType}": "",
             "/users/{id}/lifecycle": ""
           }
@@ -60795,7 +60824,9 @@
           ],
           "paths": {
             "/teams/{id}/channels/{id}/tags": "least=DelegatedWork",
-            "/teams/{id}/tags": "least=DelegatedWork"
+            "/teams/{id}/channels/{id}/tags/{id}/members": "least=DelegatedWork",
+            "/teams/{id}/tags": "least=DelegatedWork",
+            "/teams/{id}/tags/{id}/members": "least=DelegatedWork"
           }
         },
         {
