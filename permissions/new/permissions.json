@@ -36609,6 +36609,63 @@
         "ownerSecurityGroup": "ihxhealth"
       }
     },
+    "Mail-Advanced.ReadWrite": {
+      "authorizationType": "oAuth2",
+      "schemes": {
+        "DelegatedWork": {
+          "adminDisplayName": "Perform advanced mail operations in a user's mailbox",
+          "adminDescription": "Allows the app to perform advanced mail operations, including importing MIME content as a non-draft message and reading and writing sensitive message properties, on behalf of the signed-in user and in mailboxes shared with them.",
+          "userDisplayName": "Perform advanced mail operations in your mailbox",
+          "userDescription": "Allows the app to perform advanced mail operations, including importing mail content as an already-delivered message and reading and writing sensitive mail properties, in your mailbox and in mailboxes shared with you.",
+          "requiresAdminConsent": true,
+          "privilegeLevel": 2
+        }
+      },
+      "pathSets": [
+        {
+          "schemeKeys": [
+            "DelegatedWork"
+          ],
+          "methods": [
+            "POST"
+          ],
+          "paths": {
+            "/me/mailfolders/{id}/importmime": "least=DelegatedWork",
+            "/users/{id}/mailfolders/{id}/importmime": "least=DelegatedWork"
+          }
+        }
+      ],
+      "ownerInfo": {
+        "ownerSecurityGroup": "stisaprvc"
+      }
+    },
+    "Mail-Advanced.ReadWrite.All": {
+      "authorizationType": "oAuth2",
+      "schemes": {
+        "Application": {
+          "adminDisplayName": "Perform advanced mail operations in all mailboxes",
+          "adminDescription": "Allows the app to perform advanced mail operations, including importing MIME content as a non-draft message and reading and writing sensitive message properties, in all mailboxes without a signed-in user.",
+          "requiresAdminConsent": true,
+          "privilegeLevel": 3
+        }
+      },
+      "pathSets": [
+        {
+          "schemeKeys": [
+            "Application"
+          ],
+          "methods": [
+            "POST"
+          ],
+          "paths": {
+            "/users/{id}/mailfolders/{id}/importmime": "least=Application"
+          }
+        }
+      ],
+      "ownerInfo": {
+        "ownerSecurityGroup": "stisaprvc"
+      }
+    },
     "Mail.Read": {
       "authorizationType": "oAuth2",
       "schemes": {
